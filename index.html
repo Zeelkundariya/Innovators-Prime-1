@@ -1,0 +1,4839 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnSmart AI | EdTech 2.0 Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --success: #4ade80;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8f9fa;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 280px 1fr 350px;
+            gap: 25px;
+            padding: 25px 0;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 20px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        .icon-1 {
+            background: linear-gradient(135deg, #4cc9f0, #4361ee);
+        }
+
+        .icon-2 {
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+        }
+
+        .icon-3 {
+            background: linear-gradient(135deg, #4ade80, #10b981);
+        }
+
+        .icon-4 {
+            background: linear-gradient(135deg, #f472b6, #db2777);
+        }
+
+        .stat-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Learning Path Section */
+        .learning-path-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h3 {
+            color: var(--secondary);
+        }
+
+        .path-container {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 15px;
+            margin-top: 2vw;
+        }
+
+        .path-card {
+            min-width: 250px;
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 5px solid var(--primary);
+            margin-bottom: 1.5vw;
+        }
+
+        .path-card h4 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .path-progress {
+            margin-top: 15px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Right Sidebar */
+        .right-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .productivity-tools,
+        .ai-recommendations {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .focus-timer {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .timer-display {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+        }
+
+        .ai-recommendation {
+            background: rgba(67, 97, 238, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 21px;
+            border-left: 4px solid var(--accent);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar,
+            .right-sidebar {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+        }
+
+        /* Tabs for content switching */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Interactive elements */
+        .interactive-quiz {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .quiz-question {
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-option:hover {
+            background-color: rgba(67, 97, 238, 0.05);
+            border-color: var(--primary);
+        }
+
+        .quiz-option.selected {
+            background-color: rgba(67, 97, 238, 0.1);
+            border-color: var(--primary);
+        }
+
+        .quiz-feedback {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .correct {
+            background-color: rgba(74, 222, 128, 0.1);
+            border-left: 4px solid var(--success);
+        }
+
+        .incorrect {
+            background-color: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid var(--danger);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .mobile-nav.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        /* Test Feature Styles - UPDATED */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .config-section {
+            margin-bottom: 25px;
+        }
+
+        .config-section h4 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .config-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .config-option {
+            flex: 1;
+            min-width: 100px;
+            text-align: center;
+            padding: 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .config-option.active {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.1);
+        }
+
+        .time-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .time-option {
+            flex: 1;
+            min-width: 80px;
+            text-align: center;
+            padding: 12px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .time-option.active {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.1);
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .subject-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .subject-checkbox input {
+            margin: 0;
+        }
+
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Test Container */
+        #testContainer {
+            display: none;
+        }
+
+        .test-interface {
+            background: white;
+            border-radius: 12px;
+            margin: 20px 0;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .test-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+        }
+
+        .test-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .test-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .test-timer {
+            font-weight: bold;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .test-body {
+            padding: 30px;
+        }
+
+        .question-section {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .question-number {
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: rgba(74, 222, 128, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .option.selected .option-letter {
+            background: var(--primary);
+            color: white;
+        }
+
+        .test-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .test-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .question-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-left: 2vw;
+        }
+
+        /* .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        } */
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        /* AI Assistant Modal */
+        #aiAssistantModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+
+        .ai-modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .ai-modal-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .ai-avatar {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .ai-modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .ai-modal-body {
+            padding: 30px;
+        }
+
+        .answer-review {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .correct-answer {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .wrong-answer {
+            color: var(--danger);
+            font-weight: bold;
+        }
+
+        .ai-explanation {
+            background: rgba(76, 201, 240, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .ai-tips {
+            background: rgba(67, 97, 238, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .ai-tips ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .ai-modal-footer {
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .question-dots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .question-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid #ddd;
+            background: white;
+        }
+
+        .question-dot.answered {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .question-dot.current {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .question-dot.unanswered {
+            background: white;
+            color: #666;
+        }
+
+        /* Results Modal */
+        #resultsModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+
+        .results-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .results-header {
+            padding: 30px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .results-body {
+            padding: 30px;
+        }
+
+        .score-display {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) 0% 75%, #e2e8f0 75% 100%);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .score-circle span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .result-stat {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .results-footer {
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #22c55e;
+        }
+
+        .focus-timer-container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .timer-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-adjustment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .adjust-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--light);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 20px;
+        }
+
+        .adjust-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--primary);
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .timer-display {
+                font-size: 3rem;
+            }
+
+            .adjust-btn {
+                width: 40px;
+                height: 40px;
+                margin: 0 10px;
+            }
+        }
+
+
+        /* Centered Focus Timer Styles */
+        .focus-timer-center {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .timer-header {
+            margin-bottom: 22px;
+        }
+
+        .timer-header h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .timer-header p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .timer-container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .timer-adjustment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 12.5px;
+        }
+
+        .adjust-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--light);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .adjust-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .timer-display-center {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #264de4;
+            min-width: 200px;
+            text-align: center;
+            font-family: monospace;
+        }
+
+        .timer-controls-center {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .timer-modes {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .timer-mode-btn {
+            padding: 10px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            background: white;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .timer-mode-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .timer-mode-btn:hover {
+            border-color: var(--primary);
+        }
+
+
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+            border: none;
+        }
+
+        .btn-warning:hover {
+            background-color: #e69500;
+            color: white;
+        }
+
+        /* Timer controls layout improvements */
+        .timer-controls-center {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            align-items: center;
+        }
+
+        .timer-controls-center .btn {
+            min-width: 100px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .timer-controls-center .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .timer-controls-center .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Button specific styles */
+        #pauseTimerBtnCenter {
+            display: none;
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+        }
+
+        #startTimerBtnCenter {
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #resetTimerBtnCenter {
+            background: white;
+            border: 2px solid var(--primary);
+        }
+
+        /* Animation for timer display */
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes celebrate {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .adjust-btn:active {
+            transform: scale(0.9) !important;
+        }
+
+        .timer-mode-btn:active {
+            transform: scale(0.95) !important;
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        html,
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .dashboard,
+        .main-content,
+        .container {
+            overflow-x: hidden;
+        }
+
+        .focus-timer-center {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 768px) {
+            .focus-timer-center {
+                padding: 15px;
+            }
+
+            .timer-display-center {
+                font-size: 3rem;
+            }
+
+            .adjust-btn {
+                width: 40px;
+                height: 40px;
+                margin: 0 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .focus-timer-center {
+                padding: 12px;
+            }
+
+            .timer-display-center {
+                font-size: 2.5rem;
+                min-width: 150px;
+            }
+
+            .timer-controls-center {
+                flex-wrap: wrap;
+            }
+
+            .timer-controls-center .btn {
+                min-width: 80px;
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            width: 100%;
+        }
+
+        @media (max-width: 480px) {
+            .stats-cards {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: flex-start;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        @media (min-width: 768px) {
+            .welcome-card {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .welcome-card {
+                padding: 15px;
+            }
+        }
+
+        .path-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 2vw;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .path-container {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* For very small screens */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            display: grid;
+            grid-template-columns: minmax(250px, 1fr) 2fr minmax(300px, 1fr);
+            gap: 20px;
+            padding: 20px 0;
+            min-height: calc(100vh - 80px);
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .sidebar,
+            .right-sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                padding: 15px 0;
+                gap: 10px;
+            }
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --c-color: #ff6b6b;
+            --c-light: #ffeaea;
+            --success: #4ade80;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8f9fa;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Study Timeline Layout */
+        .study-timeline-container {
+            padding: 30px 0;
+            min-height: calc(100vh - 80px);
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 25px rgba(255, 107, 107, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header-text h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-text p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Timetable Section */
+        .timetable-section {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .timetable-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .timetable-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .week-navigation {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: var(--light);
+            color: var(--dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .current-week {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+            min-width: 150px;
+            text-align: center;
+        }
+
+        /* Subject Filter */
+        .subject-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .filter-chip {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-chip.active {
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .filter-chip i {
+            font-size: 0.8rem;
+        }
+
+        /* Timetable Grid */
+        .timetable-container {
+            overflow-x: auto;
+            margin-top: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--light-gray);
+        }
+
+        .timetable {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .timetable th {
+            background: var(--dark);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .timetable th:first-child {
+            width: 80px;
+            background: var(--secondary);
+        }
+
+        .time-slot {
+            background: #f8fafc;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--dark);
+            border-right: 1px solid var(--light-gray);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .timetable td {
+            padding: 0;
+            border-right: 1px solid var(--light-gray);
+            border-bottom: 1px solid var(--light-gray);
+            height: 75px;
+            vertical-align: top;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .timetable td:hover {
+            background: #f8fafc;
+        }
+
+        .class-slot {
+            position: absolute;
+            width: 100%;
+            padding: 10px;
+            border-radius: 4px;
+            color: white;
+            font-size: 0.85rem;
+            cursor: pointer;
+            overflow: hidden;
+            z-index: 1;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .class-slot:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 2;
+        }
+
+        .class-slot .subject-name {
+            font-weight: 600;
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .class-slot .subject-topic {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-bottom: 3px;
+        }
+
+        .class-slot .class-time {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .class-slot.completed {
+            opacity: 0.8;
+        }
+
+        .class-slot.completed::after {
+            content: '✓';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 255, 255, 0.3);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Subject Colors */
+        .subject-c {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+        }
+
+        .subject-html {
+            background: linear-gradient(135deg, #e34c26, #d0451c);
+        }
+
+        .subject-css {
+            background: linear-gradient(135deg, #264de4, #1b3cb3);
+        }
+
+        .subject-js {
+            background: linear-gradient(135deg, #f7df1e, #d4b81e);
+        }
+
+        .subject-python {
+            background: linear-gradient(135deg, #3776ab, #2c5f8a);
+        }
+
+        .subject-react {
+            background: linear-gradient(135deg, #61dafb, #21a1f1);
+        }
+
+        .subject-algo {
+            background: linear-gradient(135deg, #9d4edd, #7b2cbf);
+        }
+
+        .subject-ds {
+            background: linear-gradient(135deg, #4cc9f0, #3a86ff);
+        }
+
+        /* Subject Legend */
+        .subject-legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px solid var(--light-gray);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            background: var(--light);
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .legend-item:hover {
+            transform: translateX(5px);
+            background: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .legend-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .legend-hours {
+            margin-left: auto;
+            font-size: 0.8rem;
+            color: var(--gray);
+            background: rgba(255, 255, 255, 0.5);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        /* Study Hours Summary */
+        .study-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-top: 4px solid var(--primary);
+        }
+
+        .summary-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .summary-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Study Tips */
+        .study-tips {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .tip-card {
+            background: rgba(67, 97, 238, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            transition: transform 0.3s;
+            border-left: 4px solid var(--accent);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tip-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .tip-content h4 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .tip-content p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        /* Print Button */
+        .print-btn {
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .print-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .header-stats {
+                width: 100%;
+                justify-content: space-around;
+            }
+
+            .timetable-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .timetable-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .subject-legend {
+                grid-template-columns: 1fr;
+            }
+
+            .study-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-text h1 {
+                font-size: 1.8rem;
+            }
+
+            .stat-value {
+                font-size: 1.5rem;
+            }
+
+            .class-slot {
+                font-size: 0.75rem;
+                padding: 6px;
+            }
+
+            .class-slot .subject-topic {
+                font-size: 0.7rem;
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            position: relative;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .modal-title {
+            color: var(--dark);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--danger);
+        }
+
+        .modal-body {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .modal-subject {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .modal-details {
+            margin-top: 20px;
+        }
+
+        .modal-detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .modal-detail-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Daily Study Load */
+        .daily-load {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .load-indicator {
+            flex-grow: 1;
+            height: 8px;
+            background: var(--light-gray);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .load-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .load-high {
+            background: var(--danger);
+        }
+
+        .load-medium {
+            background: var(--warning);
+        }
+
+        .load-low {
+            background: var(--success);
+        }
+
+        /* Today Highlight */
+        .today {
+            background: rgba(255, 107, 107, 0.05) !important;
+        }
+
+        .today .time-slot {
+            background: rgba(255, 107, 107, 0.1);
+            color: var(--c-color);
+            font-weight: bold;
+        }
+
+        /* Small adjustments for better fit */
+        .class-slot .subject-topic {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            line-height: 1.2;
+        }
+
+        .ai-floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            box-shadow: 0 8px 25px rgba(88, 119, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 9998;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            border: 3px solid white;
+        }
+
+        .ai-floating-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(67, 97, 238, 0.6);
+        }
+
+        .ai-floating-btn i {
+            font-size: 28px;
+            color: white;
+        }
+
+        .recommendation-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            background-color: #4a6cf7;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .recommendation-btn:hover {
+            background-color: #3a5ce5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74, 108, 247, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .ai-floating-btn {
+                width: 60px;
+                height: 60px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .ai-floating-btn i {
+                font-size: 24px;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 8px 25px rgba(67, 97, 238, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 8px 30px rgba(67, 97, 238, 0.8);
+            }
+
+            100% {
+                box-shadow: 0 8px 25px rgba(67, 97, 238, 0.4);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating AI Button -->
+    <a href="./AI/index.html">
+        <div class="ai-floating-btn" id="aiFloatingBtn">
+            <i class="fas fa-robot"></i>
+        </div>
+    </a>
+    <!-- Header -->
+    <script>
+        // Check if user is logged in
+        try {
+            const user = JSON.parse(localStorage.getItem('learnsmart-user'));
+            if (!user) {
+                window.location.href = 'landing.html';
+            }
+        } catch (e) {
+            window.location.href = 'landing.html';
+        }
+    </script>
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>LearnSmart AI</span>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#" class="active">Dashboard</a></li>
+                        <li><a href="learningpath.html">Learning Path</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="dailytask.html">Daily Task Manager</a></li>
+                        <li><a href="assesment.html">Assessments</a></li>
+                    </ul>
+                </nav>
+
+                <div class="user-profile">
+                    <div class="avatar" id="userAvatar">SU</div>
+                    <div>
+                        <div class="user-name" id="displayUserName">Student</div>
+                        <div class="user-level">Advanced Learner</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <div class="container">
+        <div class="dashboard">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <h3><i class="fas fa-compass"></i> Learning Navigation</h3>
+                <ul class="sidebar-menu">
+                    <li><a href="mainexperiment.html" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="courses.html"><i class="fas fa-graduation-cap"></i> My Courses</a></li>
+                    <li><a href="assignments.html"><i class="fas fa-tasks"></i> Assignments</a></li>
+                    <li><a href="#" id="testNavBtn"><i class="fas fa-file-alt"></i> Skill Assessment Test</a></li>
+                    <li><a href="progressanalysis.html"><i class="fas fa-chart-line"></i> Progress Analytics</a></li>
+                    <li><a href="#calenderlink"><i class="fas fa-calendar-alt"></i> Weekly Calender</a></li>
+                    <li>
+                        <a href="certificates.html" id="certificatesLink">
+                            <i class="fas fa-certificate"></i> Certificates
+                            <span class="certificate-count" id="certificateCount"
+                                style="margin-left: auto; background: var(--primary); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem;">0</span>
+                        </a>
+                    </li>
+                </ul>
+
+
+            </aside>
+
+            <!-- Main Content -->
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Welcome Card -->
+                <div class="welcome-card">
+                    <div class="welcome-text">
+                        <h2 id="welcomeMessage">Welcome back</h2>
+                        <p>Your personalized learning plan has been updated based on your recent progress.</p>
+                    </div>
+                    <!-- <div class="welcome-actions">
+                        <button class="btn btn-primary" id="startLearningBtn">
+                            <i class="fas fa-play"></i> Continue Learning
+                        </button>
+                    </div> -->
+                </div>
+
+                <!-- Centered Focus Timer -->
+                <div class="focus-timer-center">
+                    <div class="timer-header">
+                        <h3><i class="fas fa-clock"></i> Focus Timer</h3>
+                        <p>Pomodoro technique: Focus for 30 minutes, then take a break</p>
+                    </div>
+
+                    <div class="timer-container">
+                        <!-- Timer adjustment controls -->
+                        <div class="timer-adjustment">
+                            <button class="adjust-btn" id="decreaseTime">
+                                <i class="fas fa-minus"></i>
+                            </button>
+
+                            <div class="timer-display-center" id="timerDisplayCenter">30:00</div>
+
+                            <button class="adjust-btn" id="increaseTime">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+
+
+                        <!-- Timer controls -->
+                        <div class="timer-controls-center">
+                            <button class="btn btn-warning" id="pauseTimerBtnCenter">
+                                <i class="fas fa-pause"></i> Pause
+                            </button>
+                            <button class="btn btn-primary" id="startTimerBtnCenter">
+                                <i class="fas fa-play"></i> Start
+                            </button>
+                            <button class="btn btn-outline" id="resetTimerBtnCenter">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+
+                        <!-- Timer modes -->
+                        <div class="timer-modes">
+                            <button class="timer-mode-btn active" data-minutes="30">Focus (30 min)</button>
+                            <button class="timer-mode-btn" data-minutes="5">Short Break (5 min)</button>
+                            <button class="timer-mode-btn" data-minutes="15">Long Break (15 min)</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside class="right-sidebar">
+                <!-- Productivity Tools -->
+
+                <!-- AI Recommendations -->
+                <div class="ai-recommendations">
+                    <h3><i class="fas fa-robot"></i> AI Recommendations</h3>
+
+                    <div class="ai-recommendation">
+                        <h4>Emotional Engagement</h4>
+                        <p>Our AI detects you respond better to emotionally resonant content.</p>
+                        <a href="emotion.html" class="recommendation-btn">
+                            Explore Emotional Lessons
+                        </a>
+                    </div>
+
+                    <div class="ai-recommendation">
+                        <h4>Try our new AI Assistant</h4>
+                        <p>I've added an AI chatbot to help with your studies. Click the floating button.</p>
+                    </div>
+
+                    <div class="ai-recommendation">
+                        <h4>Take a break</h4>
+                        <p>You've been studying for 45 minutes. Consider a 5-minute break to maintain focus.</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Test Configuration Modal -->
+    <div class="modal-overlay" id="testConfigModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-cog"></i> Test Configuration</h3>
+                <button class="modal-close" id="closeConfigModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="config-section">
+                    <h4>Number of Questions</h4>
+                    <div class="config-options">
+                        <div class="config-option active" data-questions="10">10</div>
+                        <div class="config-option" data-questions="20">20</div>
+                        <div class="config-option" data-questions="30">30</div>
+                        <div class="config-option" data-questions="50">50</div>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h4>Time Limit (minutes)</h4>
+                    <div class="time-options">
+                        <div class="time-option active" data-time="0">No Limit</div>
+                        <div class="time-option" data-time="30">30</div>
+                        <div class="time-option" data-time="60">60</div>
+                        <div class="time-option" data-time="90">90</div>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h4>Select Subjects</h4>
+                    <div class="subject-grid">
+                        <label class="subject-checkbox">
+                            <input type="checkbox" checked data-subject="JavaScript"> JavaScript
+                        </label>
+                        <label class="subject-checkbox">
+                            <input type="checkbox" data-subject="Python"> Python
+                        </label>
+                        <label class="subject-checkbox">
+                            <input type="checkbox" data-subject="HTML"> HTML
+                        </label>
+                        <label class="subject-checkbox">
+                            <input type="checkbox" data-subject="CSS"> CSS
+                        </label>
+                        <label class="subject-checkbox">
+                            <input type="checkbox" data-subject="React"> React
+                        </label>
+                        <label class="subject-checkbox">
+                            <input type="checkbox" data-subject="C Language"> C Language
+                        </label>
+                        <label class="subject-checkbox">
+                            <input type="checkbox" data-subject="Algorithms"> Algorithms
+                        </label>
+                        <label class="subject-checkbox">
+                            <input type="checkbox" data-subject="Data Structure"> Data Structures
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelTestBtn">Cancel</button>
+                <button class="btn btn-primary" id="startTestBtn">Start Test</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Interface -->
+    <div class="container" id="testContainer">
+        <div class="test-interface">
+            <div class="test-header">
+                <h2><i class="fas fa-file-alt"></i> Skill Assessment Test</h2>
+                <div class="test-meta">
+                    <div>Question: <span id="currentQuestionNum">1</span>/<span id="totalQuestionsNum">20</span></div>
+                    <div class="test-timer" id="testTimer">30:00</div>
+                    <div>Score: <span id="currentScore">0</span></div>
+                </div>
+            </div>
+
+            <div class="test-body">
+                <div class="question-section">
+                    <div class="question-number">
+                        <i class="fas fa-question-circle"></i> Question <span id="qNum">1</span>
+                    </div>
+                    <div class="question-text" id="questionDisplay">
+                        Loading question...
+                    </div>
+
+                    <div class="options-container" id="optionsDisplay">
+                        <!-- Options will be dynamically inserted here -->
+                    </div>
+
+                    <div class="question-dots" id="questionDots">
+                        <!-- Question navigation dots will be inserted here -->
+                    </div>
+                </div>
+
+                <div class="test-controls">
+                    <div class="test-actions">
+                        <button class="btn btn-outline" id="pauseTestBtn">
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button class="btn btn-danger" id="endTestBtn">
+                            <i class="fas fa-stop"></i> End Test
+                        </button>
+                    </div>
+
+                    <div class="question-nav">
+                        <button class="nav-btn" id="prevBtn" disabled>
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <button class="nav-btn" id="nextBtn">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Assistant Modal -->
+    <div class="modal-overlay" id="aiAssistantModal">
+        <div class="ai-modal-content">
+            <div class="ai-modal-header">
+                <div class="ai-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h3>AI Learning Assistant</h3>
+                    <p>Let me help you understand this better</p>
+                </div>
+                <button class="ai-modal-close" id="closeAIModal">&times;</button>
+            </div>
+            <div class="ai-modal-body">
+                <div class="answer-review">
+                    <h4>Question Review</h4>
+                    <p id="aiQuestionText"></p>
+                    <p>Your answer: <span class="wrong-answer" id="userAnswerText"></span></p>
+                    <p>Correct answer: <span class="correct-answer" id="correctAnswerText"></span></p>
+                </div>
+
+                <div class="ai-explanation">
+                    <h4><i class="fas fa-lightbulb"></i> Detailed Explanation</h4>
+                    <p id="aiExplanationText"></p>
+                </div>
+
+                <div class="ai-tips">
+                    <h4><i class="fas fa-graduation-cap"></i> Learning Tips</h4>
+                    <ul id="aiTipsList">
+                        <!-- Tips will be added here -->
+                    </ul>
+                </div>
+            </div>
+            <div class="ai-modal-footer">
+                <button class="btn btn-outline" id="continueBtn">Continue Test</button>
+                <button class="btn btn-primary" id="practiceMoreBtn">Practice Similar Questions</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div class="modal-overlay" id="resultsModal">
+        <div class="results-content">
+            <div class="results-header">
+                <h2><i class="fas fa-trophy"></i> Test Completed!</h2>
+                <p>Here's your performance analysis</p>
+            </div>
+            <div class="results-body">
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="finalScore">75</span>%
+                    </div>
+                    <h3>Your Score: <span id="scoreText">15</span>/<span id="totalText">20</span></h3>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-stat">
+                        <h4>Time Taken</h4>
+                        <p id="timeTakenText">28:45</p>
+                    </div>
+                    <div class="result-stat">
+                        <h4>Accuracy</h4>
+                        <p id="accuracyText">75%</p>
+                    </div>
+                    <div class="result-stat">
+                        <h4>Strongest Subject</h4>
+                        <p id="strongSubject">JavaScript</p>
+                    </div>
+                    <div class="result-stat">
+                        <h4>Needs Improvement</h4>
+                        <p id="weakSubject">Algorithms</p>
+                    </div>
+                </div>
+            </div>
+            <div class="results-footer">
+                <button class="btn btn-outline" id="closeResultsBtn">Back to Dashboard</button>
+                <button class="btn btn-primary" id="reviewWrongBtn">Review Wrong Answers</button>
+                <button class="btn btn-success" id="retakeTestBtn">Retake Test</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="calenderlink">
+        <div class="study-timeline-container">
+            <!-- Header -->
+            <div class="page-header">
+                <div class="header-content">
+                    <div class="header-text">
+                        <h1><i class="fas fa-calendar-alt"></i> Weekly Study Timetable</h1>
+                        <p>8-Subject balanced study plan with equal focus for effective learning</p>
+                    </div>
+                    <div class="header-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="weekly-hours">24</div>
+                            <div class="stat-label">Weekly Hours</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="subjects-count">8</div>
+                            <div class="stat-label">Subjects</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="c-language-hrs">3</div>
+                            <div class="stat-label">Hrs Each Subject</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weekly Timetable -->
+            <section class="timetable-section">
+                <div class="timetable-header">
+                    <h2><i class="fas fa-table"></i> Weekly Study Schedule</h2>
+                    <div class="timetable-controls">
+                        <div class="week-navigation">
+                            <button class="nav-btn" id="prev-week">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <div class="current-week" id="current-week">Week 1: Basics</div>
+                            <button class="nav-btn" id="next-week">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <button class="print-btn" id="print-timetable">
+                            <i class="fas fa-print"></i> Print
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Subject Filter -->
+                <div class="subject-filter" id="subject-filter">
+                    <!-- Generated by JavaScript -->
+                </div>
+
+                <!-- Timetable -->
+                <div class="timetable-container">
+                    <table class="timetable" id="timetable">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Monday</th>
+                                <th>Tuesday</th>
+                                <th>Wednesday</th>
+                                <th>Thursday</th>
+                                <th>Friday</th>
+                                <th>Saturday</th>
+                                <th>Sunday</th>
+                            </tr>
+                        </thead>
+                        <tbody id="timetable-body">
+                            <!-- Generated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Subject Legend -->
+                <div class="subject-legend" id="subject-legend">
+                    <!-- Generated by JavaScript -->
+                </div>
+
+                <!-- Study Hours Summary -->
+                <div class="study-summary">
+                    <div class="summary-card">
+                        <div class="summary-value" id="total-study-hours">24</div>
+                        <div class="summary-label">Total Study Hours/Week</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-value" id="c-focus-hours">3</div>
+                        <div class="summary-label">Hours Each Subject</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-value" id="practice-hours">12</div>
+                        <div class="summary-label">Practical/Coding Hours</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-value" id="theory-hours">12</div>
+                        <div class="summary-label">Theory/Concept Hours</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Study Tips -->
+            <section class="study-tips">
+                <h2><i class="fas fa-lightbulb"></i> Study Strategy Tips</h2>
+                <p style="color: var(--gray); margin-top: 10px;">Follow these strategies for optimal learning across 8
+                    subjects</p>
+
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h4>Equal Time Distribution</h4>
+                            <p>Each subject gets 3 hours/week. Focus equally on all subjects for balanced learning.</p>
+                        </div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h4>Progressive Learning</h4>
+                            <p>Start with basics in Week 1 and progress to advanced topics each week.</p>
+                        </div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h4>Active Recall</h4>
+                            <p>Spend 20% of study time testing yourself on concepts learned.</p>
+                        </div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h4>Consistent Practice</h4>
+                            <p>Regular practice across all subjects ensures steady progress.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Class Details Modal -->
+    <div class="modal" id="class-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">
+                    <i class="fas fa-book"></i> Class Details
+                </h3>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-subject" id="modal-subject">
+                    <div id="modal-subject-name"></div>
+                    <div id="modal-topic"></div>
+                </div>
+
+                <div class="modal-details">
+                    <div class="modal-detail-item">
+                        <span>Day & Time:</span>
+                        <span id="modal-time"></span>
+                    </div>
+                    <div class="modal-detail-item">
+                        <span>Duration:</span>
+                        <span id="modal-duration"></span>
+                    </div>
+                    <div class="modal-detail-item">
+                        <span>Type:</span>
+                        <span id="modal-type"></span>
+                    </div>
+                    <div class="modal-detail-item">
+                        <span>Focus Area:</span>
+                        <span id="modal-focus"></span>
+                    </div>
+                    <div class="modal-detail-item">
+                        <span>Resources:</span>
+                        <span id="modal-resources"></span>
+                    </div>
+                    <div class="modal-detail-item">
+                        <span>Week Level:</span>
+                        <span id="modal-week-level"></span>
+                    </div>
+                </div>
+
+                <div class="daily-load">
+                    <span>Daily Study Load:</span>
+                    <div class="load-indicator">
+                        <div class="load-fill" id="load-fill"></div>
+                    </div>
+                    <span id="load-text"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>LearnSmart AI &copy; 2025 - EdTech 2.0 Platform for Smarter Learning</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">
+                Personalized Learning | Adaptive Assessment | Productivity Tools
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Updated 8 Subjects Data with equal hours
+            const subjects = [
+                {
+                    id: 'c',
+                    name: 'C Prog.',
+                    shortName: 'C',
+                    color: '#ff6b6b',
+                    hoursPerWeek: 3,
+                    type: 'programming',
+                    focus: 'Core Programming'
+                },
+                {
+                    id: 'html',
+                    name: 'HTML',
+                    shortName: 'HTML',
+                    color: '#e34c26',
+                    hoursPerWeek: 3,
+                    type: 'frontend',
+                    focus: 'Web Structure'
+                },
+                {
+                    id: 'css',
+                    name: 'CSS',
+                    shortName: 'CSS',
+                    color: '#264de4',
+                    hoursPerWeek: 3,
+                    type: 'frontend',
+                    focus: 'Web Styling'
+                },
+                {
+                    id: 'js',
+                    name: 'JavaScript',
+                    shortName: 'JS',
+                    color: '#f7df1e',
+                    hoursPerWeek: 3,
+                    type: 'programming',
+                    focus: 'Web Interactivity'
+                },
+                {
+                    id: 'python',
+                    name: 'Python',
+                    shortName: 'PY',
+                    color: '#3776ab',
+                    hoursPerWeek: 3,
+                    type: 'programming',
+                    focus: 'Backend & Automation'
+                },
+                {
+                    id: 'react',
+                    name: 'React',
+                    shortName: 'REACT',
+                    color: '#61dafb',
+                    hoursPerWeek: 3,
+                    type: 'frontend',
+                    focus: 'Modern Web Apps'
+                },
+                {
+                    id: 'algo',
+                    name: 'Algorithm',
+                    shortName: 'ALGO',
+                    color: '#9d4edd',
+                    hoursPerWeek: 3,
+                    type: 'conceptual',
+                    focus: 'Problem Solving'
+                },
+                {
+                    id: 'ds',
+                    name: 'Data Structure',
+                    shortName: 'DS',
+                    color: '#4cc9f0',
+                    hoursPerWeek: 3,
+                    type: 'conceptual',
+                    focus: 'Algorithm Design'
+                }
+            ];
+
+            // Define weekly topics progression for each subject
+            const subjectTopics = {
+                c: [
+                    { topic: 'Basics & Syntax', type: 'theory' },
+                    { topic: 'Control Flow', type: 'theory' },
+                    { topic: 'Functions', type: 'theory' },
+                    { topic: 'Arrays', type: 'practical' },
+                    { topic: 'Pointers', type: 'theory' },
+                    { topic: 'Structures', type: 'practical' },
+                    { topic: 'File Handling', type: 'practical' },
+                    { topic: 'Data Structures', type: 'project' },
+                    { topic: 'Advanced Pointers', type: 'theory' },
+                    { topic: 'Memory Management', type: 'practical' },
+                    { topic: 'C Project', type: 'project' },
+                    { topic: 'Review & Practice', type: 'review' }
+                ],
+                html: [
+                    { topic: 'HTML5 Basics', type: 'theory' },
+                    { topic: 'Semantic Tags', type: 'practical' },
+                    { topic: 'Forms & Inputs', type: 'practical' },
+                    { topic: 'Tables & Lists', type: 'practical' },
+                    { topic: 'Media Elements', type: 'theory' },
+                    { topic: 'HTML5 APIs', type: 'theory' },
+                    { topic: 'Accessibility', type: 'theory' },
+                    { topic: 'SEO Basics', type: 'theory' },
+                    { topic: 'HTML5 Forms', type: 'practical' },
+                    { topic: 'Web Components', type: 'theory' },
+                    { topic: 'HTML Project', type: 'project' },
+                    { topic: 'Review & Practice', type: 'review' }
+                ],
+                css: [
+                    { topic: 'CSS Basics', type: 'theory' },
+                    { topic: 'Box Model', type: 'practical' },
+                    { topic: 'Flexbox', type: 'practical' },
+                    { topic: 'CSS Grid', type: 'practical' },
+                    { topic: 'Responsive Design', type: 'theory' },
+                    { topic: 'Animations', type: 'practical' },
+                    { topic: 'CSS Variables', type: 'theory' },
+                    { topic: 'Preprocessors (SASS)', type: 'theory' },
+                    { topic: 'Advanced Selectors', type: 'theory' },
+                    { topic: 'CSS Frameworks', type: 'practical' },
+                    { topic: 'CSS Project', type: 'project' },
+                    { topic: 'Review & Practice', type: 'review' }
+                ],
+                js: [
+                    { topic: 'JS Basics', type: 'theory' },
+                    { topic: 'Functions & Scope', type: 'theory' },
+                    { topic: 'DOM Manipulation', type: 'practical' },
+                    { topic: 'Events', type: 'practical' },
+                    { topic: 'ES6+ Features', type: 'theory' },
+                    { topic: 'Async JavaScript', type: 'theory' },
+                    { topic: 'APIs & Fetch', type: 'practical' },
+                    { topic: 'OOP in JS', type: 'theory' },
+                    { topic: 'Modules', type: 'theory' },
+                    { topic: 'Error Handling', type: 'practical' },
+                    { topic: 'JS Project', type: 'project' },
+                    { topic: 'Review & Practice', type: 'review' }
+                ],
+                python: [
+                    { topic: 'Python Basics', type: 'theory' },
+                    { topic: 'Data Types', type: 'theory' },
+                    { topic: 'Control Structures', type: 'practical' },
+                    { topic: 'Functions', type: 'theory' },
+                    { topic: 'Lists & Tuples', type: 'practical' },
+                    { topic: 'Dictionaries', type: 'practical' },
+                    { topic: 'File Handling', type: 'practical' },
+                    { topic: 'OOP in Python', type: 'theory' },
+                    { topic: 'Modules & Packages', type: 'theory' },
+                    { topic: 'Error Handling', type: 'practical' },
+                    { topic: 'Python Project', type: 'project' },
+                    { topic: 'Review & Practice', type: 'review' }
+                ],
+                react: [
+                    { topic: 'React Basics', type: 'theory' },
+                    { topic: 'Components', type: 'practical' },
+                    { topic: 'Props & State', type: 'theory' },
+                    { topic: 'Event Handling', type: 'practical' },
+                    { topic: 'Lifecycle Methods', type: 'theory' },
+                    { topic: 'Hooks', type: 'practical' },
+                    { topic: 'Context API', type: 'theory' },
+                    { topic: 'Routing', type: 'practical' },
+                    { topic: 'State Management', type: 'theory' },
+                    { topic: 'API Integration', type: 'practical' },
+                    { topic: 'React Project', type: 'project' },
+                    { topic: 'Review & Practice', type: 'review' }
+                ],
+                algo: [
+                    { topic: 'Algorithm Basics', type: 'theory' },
+                    { topic: 'Time Complexity', type: 'theory' },
+                    { topic: 'Sorting Algorithms', type: 'practical' },
+                    { topic: 'Searching Algorithms', type: 'practical' },
+                    { topic: 'Recursion', type: 'theory' },
+                    { topic: 'Divide & Conquer', type: 'theory' },
+                    { topic: 'Dynamic Programming', type: 'practical' },
+                    { topic: 'Greedy Algorithms', type: 'theory' },
+                    { topic: 'Backtracking', type: 'practical' },
+                    { topic: 'Graph Algorithms', type: 'theory' },
+                    { topic: 'Algorithm Project', type: 'project' },
+                    { topic: 'Review & Practice', type: 'review' }
+                ],
+                ds: [
+                    { topic: 'Data Structures Basics', type: 'theory' },
+                    { topic: 'Arrays', type: 'practical' },
+                    { topic: 'Linked Lists', type: 'theory' },
+                    { topic: 'Stacks', type: 'practical' },
+                    { topic: 'Queues', type: 'practical' },
+                    { topic: 'Trees', type: 'theory' },
+                    { topic: 'Binary Trees', type: 'practical' },
+                    { topic: 'Graphs', type: 'theory' },
+                    { topic: 'Hash Tables', type: 'practical' },
+                    { topic: 'Heaps', type: 'theory' },
+                    { topic: 'DS Project', type: 'project' },
+                    { topic: 'Review & Practice', type: 'review' }
+                ]
+            };
+
+            // Define weekly schedule pattern (same pattern each week, different topics)
+            const weeklyPattern = [
+                // Monday
+                { day: 1, time: '09:00', duration: 1.5, subject: 'c' },
+                { day: 1, time: '11:00', duration: 1.5, subject: 'html' },
+                { day: 1, time: '14:00', duration: 1.5, subject: 'css' },
+                { day: 1, time: '16:00', duration: 1.5, subject: 'js' },
+
+                // Tuesday
+                { day: 2, time: '09:00', duration: 1.5, subject: 'python' },
+                { day: 2, time: '11:00', duration: 1.5, subject: 'react' },
+                { day: 2, time: '14:00', duration: 1.5, subject: 'algo' },
+                { day: 2, time: '16:00', duration: 1.5, subject: 'ds' },
+
+                // Wednesday
+                { day: 3, time: '09:00', duration: 1.5, subject: 'c' },
+                { day: 3, time: '11:00', duration: 1.5, subject: 'html' },
+                { day: 3, time: '14:00', duration: 1.5, subject: 'css' },
+                { day: 3, time: '16:00', duration: 1.5, subject: 'js' },
+
+                // Thursday
+                { day: 4, time: '09:00', duration: 1.5, subject: 'python' },
+                { day: 4, time: '11:00', duration: 1.5, subject: 'react' },
+                { day: 4, time: '14:00', duration: 1.5, subject: 'algo' },
+                { day: 4, time: '16:00', duration: 1.5, subject: 'ds' },
+
+                // Friday - Practice/Review Day
+                { day: 5, time: '10:00', duration: 3, subject: 'c', isReview: true },
+                { day: 5, time: '14:00', duration: 3, subject: 'js', isReview: true },
+
+                // Saturday - Practice/Review Day
+                { day: 6, time: '10:00', duration: 3, subject: 'python', isReview: true },
+                { day: 6, time: '14:00', duration: 3, subject: 'react', isReview: true },
+
+                // Sunday - Practice/Review Day
+                { day: 0, time: '10:00', duration: 3, subject: 'algo', isReview: true },
+                { day: 0, time: '14:00', duration: 3, subject: 'ds', isReview: true }
+            ];
+
+            // Time slots for the timetable
+            const timeSlots = [
+                { start: '08:00', end: '09:30', label: '8:00 AM' },
+                { start: '09:30', end: '11:00', label: '9:30 AM' },
+                { start: '11:00', end: '12:30', label: '11:00 AM' },
+                { start: '12:30', end: '14:00', label: '12:30 PM' },
+                { start: '14:00', end: '15:30', label: '2:00 PM' },
+                { start: '15:30', end: '17:00', label: '3:30 PM' }
+            ];
+
+            // DOM Elements
+            const currentWeekEl = document.getElementById('current-week');
+            const prevWeekBtn = document.getElementById('prev-week');
+            const nextWeekBtn = document.getElementById('next-week');
+            const printBtn = document.getElementById('print-timetable');
+            const timetableBody = document.getElementById('timetable-body');
+            const subjectFilter = document.getElementById('subject-filter');
+            const subjectLegend = document.getElementById('subject-legend');
+            const classModal = document.getElementById('class-modal');
+            const closeModalBtn = document.getElementById('close-modal');
+
+            // State
+            let currentWeek = 1;
+            let filteredSubjects = subjects.map(s => s.id);
+
+            // Initialize
+            renderTimetable();
+            renderSubjectFilter();
+            renderSubjectLegend();
+            updateStats();
+
+            // Event Listeners
+            prevWeekBtn.addEventListener('click', () => {
+                currentWeek = Math.max(1, currentWeek - 1);
+                updateWeekDisplay();
+                renderTimetable();
+                updateStats();
+            });
+
+            nextWeekBtn.addEventListener('click', () => {
+                currentWeek = Math.min(12, currentWeek + 1);
+                updateWeekDisplay();
+                renderTimetable();
+                updateStats();
+            });
+
+            printBtn.addEventListener('click', () => {
+                window.print();
+            });
+
+            closeModalBtn.addEventListener('click', () => {
+                classModal.style.display = 'none';
+            });
+
+            classModal.addEventListener('click', (e) => {
+                if (e.target === classModal) {
+                    classModal.style.display = 'none';
+                }
+            });
+
+            // Generate weekly schedule based on current week
+            function generateWeeklySchedule(week) {
+                const classes = [];
+
+                weeklyPattern.forEach(slot => {
+                    const subject = subjects.find(s => s.id === slot.subject);
+                    const weekIndex = week - 1;
+                    const topicData = subjectTopics[slot.subject][weekIndex];
+
+                    const cls = {
+                        day: slot.day,
+                        time: slot.time,
+                        duration: slot.duration,
+                        subject: slot.subject,
+                        type: slot.isReview ? 'review' : topicData.type,
+                        topic: slot.isReview ?
+                            `Week ${week} Review & Practice` :
+                            `Week ${week}: ${topicData.topic}`,
+                        resources: Math.min(6, 3 + Math.floor(week / 2)),
+                        week: week,
+                        isReview: slot.isReview || false
+                    };
+
+                    classes.push(cls);
+                });
+
+                return classes;
+            }
+
+            // Render the timetable
+            function renderTimetable() {
+                timetableBody.innerHTML = '';
+
+                // Get today's day (0 = Sunday, 1 = Monday, ...)
+                const today = new Date().getDay();
+
+                // Generate schedule for current week
+                const weeklyClasses = generateWeeklySchedule(currentWeek);
+
+                timeSlots.forEach((timeSlot, index) => {
+                    const row = document.createElement('tr');
+
+                    // Time slot cell
+                    const timeCell = document.createElement('td');
+                    timeCell.className = 'time-slot';
+                    if (index === 0 || index === timeSlots.length - 1) {
+                        timeCell.innerHTML = `${timeSlot.label}<br><small>${timeSlot.end}</small>`;
+                    } else {
+                        timeCell.textContent = timeSlot.label;
+                    }
+                    row.appendChild(timeCell);
+
+                    // Day cells
+                    for (let day = 0; day < 7; day++) {
+                        const dayCell = document.createElement('td');
+                        if (day === today) {
+                            dayCell.classList.add('today');
+                        }
+
+                        // Find classes for this day and time slot
+                        const classesInSlot = weeklyClasses.filter(cls => {
+                            if (cls.day !== day) return false;
+
+                            const classStart = parseTime(cls.time);
+                            const classEnd = classStart + (cls.duration * 60);
+                            const slotStart = parseTime(timeSlot.start);
+                            const slotEnd = parseTime(timeSlot.end);
+
+                            // Check if class overlaps with this time slot
+                            return classStart < slotEnd && classEnd > slotStart;
+                        });
+
+                        // Add classes to this cell
+                        classesInSlot.forEach(cls => {
+                            if (filteredSubjects.includes(cls.subject)) {
+                                const subject = subjects.find(s => s.id === cls.subject);
+                                const classEl = createClassElement(cls, subject, timeSlot);
+                                dayCell.appendChild(classEl);
+                            }
+                        });
+
+                        row.appendChild(dayCell);
+                    }
+
+                    timetableBody.appendChild(row);
+                });
+            }
+
+            // Create a class element
+            function createClassElement(cls, subject, timeSlot) {
+                const classEl = document.createElement('div');
+                classEl.className = `class-slot subject-${subject.id}`;
+                classEl.dataset.class = JSON.stringify(cls);
+
+                // Calculate position and height based on duration
+                const classStart = parseTime(cls.time);
+                const slotStart = parseTime(timeSlot.start);
+                const slotEnd = parseTime(timeSlot.end);
+                const minutesPerSlot = 90; // 1.5 hours per slot
+
+                const top = ((classStart - slotStart) / minutesPerSlot) * 100;
+                const height = ((cls.duration * 60) / minutesPerSlot) * 100;
+
+                classEl.style.top = `${top}%`;
+                classEl.style.height = `${height}%`;
+
+                // Adjust font size based on height
+                const fontSize = height > 85 ? '0.85rem' : '0.75rem';
+                const topicFontSize = height > 85 ? '0.8rem' : '0.7rem';
+
+                classEl.innerHTML = `
+                    <div class="subject-name" style="font-size: ${fontSize}">
+                        <span>${subject.shortName}</span>
+                        <span>${cls.type === 'theory' ? '📚' : cls.type === 'practical' ? '💻' : cls.type === 'review' ? '🔄' : '🧠'}</span>
+                    </div>
+                    <div class="subject-topic" style="font-size: ${topicFontSize}">${cls.topic}</div>
+                    <div class="class-time" style="font-size: ${topicFontSize}">
+                        <span>${cls.time}</span>
+                        <span>${cls.duration}h</span>
+                    </div>
+                `;
+
+                classEl.addEventListener('click', () => showClassDetails(cls, subject));
+
+                return classEl;
+            }
+
+            // Render subject filter chips
+            function renderSubjectFilter() {
+                subjectFilter.innerHTML = '';
+
+                subjects.forEach(subject => {
+                    const chip = document.createElement('button');
+                    chip.className = `filter-chip ${filteredSubjects.includes(subject.id) ? 'active' : ''}`;
+                    chip.style.backgroundColor = filteredSubjects.includes(subject.id) ? subject.color : 'transparent';
+                    chip.style.color = filteredSubjects.includes(subject.id) ? 'white' : subject.color;
+                    chip.style.border = `2px solid ${subject.color}`;
+
+                    chip.innerHTML = `
+                        <i class="fas fa-book"></i>
+                        ${subject.shortName}
+                    `;
+
+                    chip.addEventListener('click', () => toggleSubjectFilter(subject.id));
+                    subjectFilter.appendChild(chip);
+                });
+            }
+
+            // Render subject legend
+            function renderSubjectLegend() {
+                subjectLegend.innerHTML = '';
+
+                subjects.forEach(subject => {
+                    const legendItem = document.createElement('div');
+                    legendItem.className = 'legend-item';
+
+                    legendItem.innerHTML = `
+                        <div class="legend-color" style="background: ${subject.color};"></div>
+                        <div class="legend-text">${subject.name}</div>
+                        <div class="legend-hours">${subject.hoursPerWeek}h/week</div>
+                    `;
+
+                    legendItem.addEventListener('click', () => toggleSubjectFilter(subject.id));
+                    subjectLegend.appendChild(legendItem);
+                });
+            }
+
+            // Toggle subject filter
+            function toggleSubjectFilter(subjectId) {
+                if (filteredSubjects.includes(subjectId)) {
+                    if (filteredSubjects.length > 1) {
+                        filteredSubjects = filteredSubjects.filter(id => id !== subjectId);
+                    }
+                } else {
+                    filteredSubjects.push(subjectId);
+                }
+
+                renderSubjectFilter();
+                renderTimetable();
+            }
+
+            // Show class details in modal
+            function showClassDetails(cls, subject) {
+                const modalTitle = document.getElementById('modal-title');
+                const modalSubject = document.getElementById('modal-subject');
+                const modalSubjectName = document.getElementById('modal-subject-name');
+                const modalTopic = document.getElementById('modal-topic');
+                const modalTime = document.getElementById('modal-time');
+                const modalDuration = document.getElementById('modal-duration');
+                const modalType = document.getElementById('modal-type');
+                const modalFocus = document.getElementById('modal-focus');
+                const modalResources = document.getElementById('modal-resources');
+                const modalWeekLevel = document.getElementById('modal-week-level');
+                const loadFill = document.getElementById('load-fill');
+                const loadText = document.getElementById('load-text');
+
+                // Set modal content
+                modalTitle.innerHTML = `<i class="fas fa-book"></i> ${subject.name} - Week ${cls.week}`;
+                modalSubject.style.background = subject.color;
+                modalSubjectName.textContent = subject.name;
+                modalTopic.textContent = cls.topic;
+
+                // Get day name
+                const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+                modalTime.textContent = `${dayNames[cls.day]}, ${cls.time}`;
+                modalDuration.textContent = `${cls.duration} hours`;
+
+                // Set type with icon
+                const typeIcons = {
+                    'theory': '📚 Theory',
+                    'practical': '💻 Practical',
+                    'conceptual': '🧠 Conceptual',
+                    'project': '🚀 Project',
+                    'review': '🔄 Review',
+                    'frontend': '🎨 Frontend'
+                };
+                modalType.textContent = typeIcons[cls.type] || cls.type;
+
+                modalFocus.textContent = subject.focus;
+                modalResources.textContent = `${cls.resources} resources available`;
+                modalWeekLevel.textContent = `Week ${cls.week} - ${getWeekLevel(cls.week)}`;
+
+                // Calculate daily study load
+                const weeklyClasses = generateWeeklySchedule(currentWeek);
+                const dayClasses = weeklyClasses.filter(c => c.day === cls.day);
+                const totalHours = dayClasses.reduce((sum, c) => sum + c.duration, 0);
+                const loadPercentage = Math.min(100, (totalHours / 8) * 100);
+
+                loadFill.style.width = `${loadPercentage}%`;
+
+                if (totalHours <= 4) {
+                    loadFill.className = 'load-fill load-low';
+                    loadText.textContent = 'Light Load';
+                } else if (totalHours <= 6) {
+                    loadFill.className = 'load-fill load-medium';
+                    loadText.textContent = 'Moderate Load';
+                } else {
+                    loadFill.className = 'load-fill load-high';
+                    loadText.textContent = 'Heavy Load';
+                }
+
+                classModal.style.display = 'flex';
+            }
+
+            // Get week level description
+            function getWeekLevel(week) {
+                if (week <= 3) return 'Basics';
+                if (week <= 6) return 'Intermediate';
+                if (week <= 9) return 'Advanced';
+                return 'Mastery';
+            }
+
+            // Update statistics
+            function updateStats() {
+                // Calculate total study hours (24 hours per week)
+                const totalHours = 24;
+
+                // Calculate C language hours (3 hours per week)
+                const cHours = 3;
+
+                // Calculate practical vs theory hours (balanced)
+                const practicalHours = 12;
+                const theoryHours = 12;
+
+                // Update DOM
+                document.getElementById('weekly-hours').textContent = totalHours;
+                document.getElementById('c-language-hrs').textContent = cHours;
+                document.getElementById('total-study-hours').textContent = totalHours;
+                document.getElementById('c-focus-hours').textContent = cHours;
+                document.getElementById('practice-hours').textContent = practicalHours;
+                document.getElementById('theory-hours').textContent = theoryHours;
+            }
+
+            // Update week display
+            function updateWeekDisplay() {
+                const weekLevels = {
+                    1: 'Basics',
+                    2: 'Basics',
+                    3: 'Basics',
+                    4: 'Intermediate',
+                    5: 'Intermediate',
+                    6: 'Intermediate',
+                    7: 'Advanced',
+                    8: 'Advanced',
+                    9: 'Advanced',
+                    10: 'Mastery',
+                    11: 'Mastery',
+                    12: 'Mastery'
+                };
+
+                currentWeekEl.textContent = `Week ${currentWeek}: ${weekLevels[currentWeek]}`;
+            }
+
+            // Helper function to parse time string to minutes
+            function parseTime(timeStr) {
+                const [hours, minutes] = timeStr.split(':').map(Number);
+                return hours * 60 + minutes;
+            }
+
+            // Add keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') {
+                    prevWeekBtn.click();
+                } else if (e.key === 'ArrowRight') {
+                    nextWeekBtn.click();
+                } else if (e.key === 'Escape') {
+                    classModal.style.display = 'none';
+                }
+            });
+
+            // Initialize week display
+            updateWeekDisplay();
+        });
+    </script>
+
+    <script src="session.js"></script>
+    <script src="frontend-api.js?v=1.1"></script>
+    <script>
+
+
+        // Initialize user data
+        // User data is managed by session.js and landing.html
+        // If no user is found, session.js will redirect to landing.html
+
+        // Function to update user data
+        function updateUserData(key, value) {
+            const user = JSON.parse(localStorage.getItem('learnsmart-user'));
+            user[key] = value;
+            localStorage.setItem('learnsmart-user', JSON.stringify(user));
+        }
+
+        // Test Configuration and State
+        let testConfig = {
+            questions: 10,
+            timeLimit: 30,
+            subjects: ['javascript', 'python', 'html', 'css', 'react']
+        };
+
+        let testState = {
+            currentQuestion: 0,
+            answers: [],
+            startTime: null,
+            timerInterval: null,
+            timeRemaining: 0,
+            isPaused: false,
+            questions: [],
+            score: 0,
+            totalTime: 0,
+            submitted: false
+        };
+
+        // DOM Elements
+        const testNavBtn = document.getElementById('testNavBtn');
+        const testConfigModal = document.getElementById('testConfigModal');
+        const testContainer = document.getElementById('testContainer');
+        const aiAssistantModal = document.getElementById('aiAssistantModal');
+        const resultsModal = document.getElementById('resultsModal');
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function () {
+            // Setup test navigation button
+            testNavBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                openTestConfig();
+            });
+
+            // Setup test configuration modal
+            setupTestConfigModal();
+
+            // Setup existing dashboard functionality
+            setupDashboard();
+        });
+
+        function openTestConfig() {
+            testConfigModal.style.display = 'flex';
+        }
+
+        function setupTestConfigModal() {
+            const closeConfigBtn = document.getElementById('closeConfigModal');
+            const cancelTestBtn = document.getElementById('cancelTestBtn');
+            const startTestBtn = document.getElementById('startTestBtn');
+            const configOptions = document.querySelectorAll('.config-option');
+            const timeOptions = document.querySelectorAll('.time-option');
+            const subjectCheckboxes = document.querySelectorAll('.subject-checkbox input');
+
+            // Close modal events
+            closeConfigBtn.addEventListener('click', closeTestConfig);
+            cancelTestBtn.addEventListener('click', closeTestConfig);
+
+            // Click outside to close
+            testConfigModal.addEventListener('click', (e) => {
+                if (e.target === testConfigModal) {
+                    closeTestConfig();
+                }
+            });
+
+            // Configuration options
+            configOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    configOptions.forEach(opt => opt.classList.remove('active'));
+                    option.classList.add('active');
+                    testConfig.questions = parseInt(option.dataset.questions);
+                });
+            });
+
+            timeOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    timeOptions.forEach(opt => opt.classList.remove('active'));
+                    option.classList.add('active');
+                    testConfig.timeLimit = parseInt(option.dataset.time);
+                });
+            });
+
+            // Start test button
+            startTestBtn.addEventListener('click', () => {
+                // Get selected subjects
+                const selectedSubjects = [];
+                subjectCheckboxes.forEach(checkbox => {
+                    if (checkbox.checked) {
+                        selectedSubjects.push(checkbox.dataset.subject);
+                    }
+                });
+
+                if (selectedSubjects.length === 0) {
+                    alert('Please select at least one subject!');
+                    return;
+                }
+
+                testConfig.subjects = selectedSubjects;
+                closeTestConfig();
+                startTest();
+            });
+        }
+
+        const fallbackQuestions = {
+            'javascript': [
+                { question: "What is the output of typeof null?", options: ["'object'", "'null'", "'undefined'", "'number'"], correct: 0, explanation: "In JavaScript, typeof null returns 'object', which is a historical bug in the language." },
+                { question: "Which method adds elements to the end of an array?", options: ["push()", "pop()", "shift()", "unshift()"], correct: 0, explanation: "The push() method adds one or more elements to the end of an array." },
+                { question: "What acts as the entry point for a React application?", options: ["index.js", "App.js", "main.js", "server.js"], correct: 0, explanation: "index.js is typically the entry point where ReactDOM.render is called." },
+                { question: "Which symbol is used for comments in JavaScript?", options: ["//", "#", "<!--", "**"], correct: 0, explanation: "// is used for single-line comments in JS." },
+                { question: "How do you declare a variable that cannot be reassigned?", options: ["const", "let", "var", "fixed"], correct: 0, explanation: "The const keyword declares a variable that cannot be reassigned." },
+                { question: "What is the correct way to write an array in JavaScript?", options: ["['red', 'green', 'blue']", "('red', 'green', 'blue')", "{'red', 'green', 'blue'}", " 'red', 'green', 'blue'"], correct: 0, explanation: "Arrays are written with square brackets." },
+                { question: "Which event occurs when the user clicks on an HTML element?", options: ["onclick", "onchange", "onmouseover", "onmouseclick"], correct: 0, explanation: "The onclick event occurs when the user clicks on an element." },
+                { question: "How do you find the number with the highest value of x and y?", options: ["Math.max(x, y)", "Math.ceil(x, y)", "top(x, y)", "Math.high(x, y)"], correct: 0, explanation: "Math.max() returns the number with the highest value." }
+            ],
+            'python': [
+                { question: "Which keyword is used to define a function in Python?", options: ["func", "def", "function", "define"], correct: 1, explanation: "The 'def' keyword is used to define functions in Python." },
+                { question: "What data type is the result of: 3 / 2 in Python 3?", options: ["int", "float", "decimal", "fraction"], correct: 1, explanation: "In Python 3, the division operator / always returns a float (1.5)." },
+                { question: "How do you create a list in Python?", options: ["[]", "{}", "()", "<>"], correct: 0, explanation: "Lists are created using square brackets []." },
+                { question: "Which operator is used for exponentiation?", options: ["^", "**", "exp", "pow"], correct: 1, explanation: "** is the exponentiation operator in Python." },
+                { question: "What is the correct file extension for Python files?", options: [".py", ".pt", ".pyt", ".python"], correct: 0, explanation: "Python files have a .py extension." },
+                { question: "How do you start a comment in Python?", options: ["//", "#", "/*", "<!--"], correct: 1, explanation: "Comments in Python start with the # character." },
+                { question: "Which function output text to the screen?", options: ["print()", "echo()", "console.log()", "write()"], correct: 0, explanation: "The print() function outputs text to the screen." }
+            ],
+            'html': [
+                { question: "Which tag is used for the largest heading?", options: ["<h6>", "<head>", "<h1>", "<header>"], correct: 2, explanation: "<h1> defines the most important heading." },
+                { question: "What does HTML stand for?", options: ["Hyper Text Markup Language", "High Tech Modern Language", "Hyperlink Text Mode Language", "Home Tool Markup Language"], correct: 0, explanation: "HTML stands for Hyper Text Markup Language." },
+                { question: "Which character is used to indicate an end tag?", options: ["/", "*", "^", "<"], correct: 0, explanation: "End tags start with a forward slash /." },
+                { question: "Which HTML element defines the title of a document?", options: ["<meta>", "<title>", "<head>", "<header>"], correct: 1, explanation: "The <title> element defines the title of the document." },
+                { question: "Which HTML attribute specifies an alternate text for an image?", options: ["alt", "title", "src", "longdesc"], correct: 0, explanation: "The alt attribute specifies an alternate text for an image." },
+                { question: "Which doctype is correct for HTML5?", options: ["<!DOCTYPE html>", "<!DOCTYPE HTML5>", "<!DOCTYPE html public>", "<!DOCTYPE>"], correct: 0, explanation: "<!DOCTYPE html> is the correct doctype for HTML5." }
+            ],
+            'css': [
+                { question: "Which property is used to change the background color?", options: ["color", "bgcolor", "background-color", "background"], correct: 2, explanation: "The background-color property sets the background color of an element." },
+                { question: "How do you select an element with id 'demo'?", options: [".demo", "#demo", "demo", "*demo"], correct: 1, explanation: "The # symbol is used to select elements by their ID." },
+                { question: "Which property changes the text color of an element?", options: ["font-color", "text-color", "color", "fgcolor"], correct: 2, explanation: "The color property changes the text color." },
+                { question: "Which CSS property controls the text size?", options: ["font-style", "text-size", "font-size", "text-style"], correct: 2, explanation: "The font-size property controls the text size." },
+                { question: "How do you display hyperlinks without an underline?", options: ["text-decoration: none;", "text-decoration: no-underline;", "underline: none;", "decoration: no-underline;"], correct: 0, explanation: "text-decoration: none; removes the underline from hyperlinks." },
+                { question: "Which property makes the font bold?", options: ["font-weight: bold;", "style: bold;", "font: bold;", "weight: bold;"], correct: 0, explanation: "font-weight: bold; makes the font bold." }
+            ],
+            'react': [
+                { question: "What is a React Hook?", options: ["A class component", "A special function to use state in functional components", "A database connection", "A routing library"], correct: 1, explanation: "Hooks are functions that let you 'hook into' React state and lifecycle features from function components." },
+                { question: "Which hook is used for side effects?", options: ["useState", "useEffect", "useContext", "useReducer"], correct: 1, explanation: "useEffect is used to perform side effects in function components." },
+                { question: "How do you pass data to a child component?", options: ["State", "Props", "Context", "Redux"], correct: 1, explanation: "Props are used to pass data from parent to child components." },
+                { question: "Which method is used to update state in a class component?", options: ["updateState()", "setState()", "changeState()", "modifyState()"], correct: 1, explanation: "setState() is used to update state in class components." },
+                { question: "What is JSX?", options: ["JavaScript XML", "Java Syntax Extension", "JSON Xylophone", "JavaScript XHR"], correct: 0, explanation: "JSX stands for JavaScript XML." },
+                { question: "What is the virtual DOM?", options: ["A copy of the real DOM in memory", "A 3D representation of the DOM", "A plugin for browsers", "A database for DOM elements"], correct: 0, explanation: "The virtual DOM is a lightweight copy of the real DOM kept in memory." }
+            ]
+        };
+
+        function closeTestConfig() {
+            testConfigModal.style.display = 'none';
+        }
+
+        async function startTest() {
+            // Generate questions based on selected subjects and requested count
+            try {
+                testState.questions = await generateQuestionsForTest();
+            } catch (error) {
+                console.error("Failed to load questions:", error);
+                alert("Failed to load questions from database. Please ensure the backend is running.");
+                return;
+            }
+
+            if (testState.questions.length < testConfig.questions) {
+                console.warn(`Warning: Only ${testState.questions.length} questions available.`);
+            }
+
+            testState.currentQuestion = 0;
+            testState.answers = new Array(testState.questions.length).fill(null);
+            testState.score = 0;
+            testState.startTime = new Date();
+            testState.timeRemaining = testConfig.timeLimit * 60; // Convert to seconds
+            testState.isPaused = false;
+
+            // Show test interface and hide other sections
+            testContainer.style.display = 'block';
+            document.querySelector('.dashboard').style.display = 'none';
+            document.querySelector('.study-timeline-container').style.display = 'none';
+
+            // Update UI
+            document.getElementById('totalQuestionsNum').textContent = testState.questions.length;
+            updateQuestionDisplay();
+            setupQuestionDots();
+            startTimer();
+            setupTestControls();
+        }
+
+        async function generateQuestionsForTest() {
+            let allQuestions = [];
+            const questionsPerSubject = Math.ceil(testConfig.questions / testConfig.subjects.length);
+
+            // Fetch questions from API for each subject
+            const promises = testConfig.subjects.map(subject => fetchQuestions(subject.toLowerCase(), questionsPerSubject));
+
+            try {
+                const results = await Promise.all(promises);
+                results.forEach(questions => {
+                    if (questions && questions.length > 0) {
+                        allQuestions.push(...questions);
+                    }
+                });
+            } catch (error) {
+                console.error("Error in generateQuestionsForTest:", error);
+            }
+
+            // Fallback: If API returned fewer questions than requested, fill with fallback questions
+            if (allQuestions.length < testConfig.questions) {
+                console.warn(`Only ${allQuestions.length} questions from API. Backfilling from local fallback.`);
+
+                // Get existing question texts to avoid duplicates
+                const existingQuestionTexts = new Set(allQuestions.map(q => q.question));
+
+                testConfig.subjects.forEach(subject => {
+                    const subjectQuestions = fallbackQuestions[subject.toLowerCase()] || [];
+
+                    subjectQuestions.forEach(q => {
+                        // Only add if we still need questions and it's not a duplicate
+                        if (allQuestions.length < testConfig.questions && !existingQuestionTexts.has(q.question)) {
+                            allQuestions.push({
+                                question: q.question,
+                                options: q.options,
+                                correct: q.correct,
+                                explanation: q.explanation,
+                                tips: [],
+                                userAnswer: null
+                            });
+                            existingQuestionTexts.add(q.question);
+                        }
+                    });
+                });
+            }
+
+            // Shuffle all questions and take the requested number
+            allQuestions = allQuestions.sort(() => Math.random() - 0.5);
+
+            // If we have more questions than requested, trim to requested number
+            // If we have fewer, we'll use all available
+            return allQuestions.slice(0, Math.min(testConfig.questions, allQuestions.length));
+        }
+
+        function updateQuestionDisplay() {
+            const question = testState.questions[testState.currentQuestion];
+            const questionNum = testState.currentQuestion + 1;
+
+            // Update question number
+            document.getElementById('currentQuestionNum').textContent = questionNum;
+            document.getElementById('qNum').textContent = questionNum;
+
+            // Update question text
+            document.getElementById('questionDisplay').textContent = question.question;
+
+            // Update options
+            const optionsContainer = document.getElementById('optionsDisplay');
+            optionsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const userAnswer = testState.answers[testState.currentQuestion];
+
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.dataset.index = index;
+
+                // Check if this option was selected
+                if (userAnswer === index) {
+                    optionDiv.classList.add('selected');
+
+                    // If we're reviewing, show correct/incorrect
+                    if (testState.isReviewing) {
+                        if (index === question.correct) {
+                            optionDiv.classList.add('correct');
+                        } else {
+                            optionDiv.classList.add('incorrect');
+                        }
+                    }
+                }
+
+                // If we're reviewing and this is the correct answer, mark it
+                if (testState.isReviewing && index === question.correct) {
+                    optionDiv.classList.add('correct');
+                }
+
+                optionDiv.innerHTML = `
+                    <div class="option-letter">${letters[index]}</div>
+                    <div class="option-text">${option}</div>
+                `;
+
+                // Only allow selection if not reviewing
+                if (!testState.isReviewing) {
+                    optionDiv.addEventListener('click', () => selectOption(index));
+                }
+
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = testState.currentQuestion === 0;
+            document.getElementById('nextBtn').disabled = false;
+
+            if (testState.currentQuestion === testState.questions.length - 1) {
+                document.getElementById('nextBtn').textContent = 'Submit Test';
+            } else {
+                document.getElementById('nextBtn').textContent = 'Next';
+            }
+
+            // Update question dots
+            updateQuestionDots();
+        }
+
+        function selectOption(optionIndex) {
+            const currentIndex = testState.currentQuestion;
+            testState.answers[currentIndex] = optionIndex;
+
+            // Update UI to show selection
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, index) => {
+                option.classList.remove('selected');
+                if (index === optionIndex) {
+                    option.classList.add('selected');
+                }
+            });
+
+            // Update question dot
+            updateQuestionDots();
+
+            // Auto-advance if enabled (optional)
+            // setTimeout(() => nextQuestion(), 500);
+        }
+
+        function setupQuestionDots() {
+            const dotsContainer = document.getElementById('questionDots');
+            dotsContainer.innerHTML = '';
+
+            for (let i = 0; i < testState.questions.length; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'question-dot';
+                dot.textContent = i + 1;
+                dot.dataset.index = i;
+
+                if (i === testState.currentQuestion) {
+                    dot.classList.add('current');
+                } else if (testState.answers[i] !== null) {
+                    dot.classList.add('answered');
+                } else {
+                    dot.classList.add('unanswered');
+                }
+
+                dot.addEventListener('click', () => {
+                    if (!testState.isReviewing) {
+                        testState.currentQuestion = i;
+                        updateQuestionDisplay();
+                    }
+                });
+
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateQuestionDots() {
+            const dots = document.querySelectorAll('.question-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.remove('current', 'answered', 'unanswered');
+
+                if (index === testState.currentQuestion) {
+                    dot.classList.add('current');
+                } else if (testState.answers[index] !== null) {
+                    dot.classList.add('answered');
+                } else {
+                    dot.classList.add('unanswered');
+                }
+            });
+        }
+
+        function startTimer() {
+            if (testConfig.timeLimit > 0) {
+                updateTimerDisplay();
+
+                testState.timerInterval = setInterval(() => {
+                    if (!testState.isPaused) {
+                        testState.timeRemaining--;
+                        updateTimerDisplay();
+
+                        if (testState.timeRemaining <= 0) {
+                            clearInterval(testState.timerInterval);
+                            submitTest();
+                            alert('Time is up! Test submitted automatically.');
+                        }
+                    }
+                }, 1000);
+            } else {
+                document.getElementById('testTimer').textContent = 'No Limit';
+            }
+        }
+
+        function updateTimerDisplay() {
+            if (testConfig.timeLimit > 0) {
+                const minutes = Math.floor(testState.timeRemaining / 60);
+                const seconds = testState.timeRemaining % 60;
+                const timerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                document.getElementById('testTimer').textContent = timerText;
+
+                // Update timer color based on remaining time
+                const timerElement = document.getElementById('testTimer');
+                if (testState.timeRemaining < 60) {
+                    timerElement.style.color = '#ef4444'; // Red for less than 1 minute
+                    timerElement.style.fontWeight = 'bold';
+                } else if (testState.timeRemaining < 300) {
+                    timerElement.style.color = '#f59e0b'; // Orange for less than 5 minutes
+                } else {
+                    timerElement.style.color = 'white'; // White for normal time
+                }
+            }
+        }
+
+        function setupTestControls() {
+            // Previous button
+            document.getElementById('prevBtn').addEventListener('click', () => {
+                if (testState.currentQuestion > 0) {
+                    testState.currentQuestion--;
+                    updateQuestionDisplay();
+                }
+            });
+
+            // Next button
+            document.getElementById('nextBtn').addEventListener('click', () => {
+                if (testState.currentQuestion < testState.questions.length - 1) {
+                    testState.currentQuestion++;
+                    updateQuestionDisplay();
+                } else {
+                    submitTest();
+                }
+            });
+
+            // Pause button
+            document.getElementById('pauseTestBtn').addEventListener('click', togglePause);
+
+            // End test button
+            document.getElementById('endTestBtn').addEventListener('click', () => {
+                if (confirm('Are you sure you want to end the test? All progress will be lost.')) {
+                    endTest();
+                }
+            });
+        }
+
+        function togglePause() {
+            const pauseBtn = document.getElementById('pauseTestBtn');
+
+            if (testState.isPaused) {
+                // Resume test
+                testState.isPaused = false;
+                pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+                pauseBtn.classList.remove('btn-primary');
+                pauseBtn.classList.add('btn-outline');
+
+                if (testConfig.timeLimit > 0) {
+                    startTimer();
+                }
+            } else {
+                // Pause test
+                testState.isPaused = true;
+                pauseBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+                pauseBtn.classList.remove('btn-outline');
+                pauseBtn.classList.add('btn-primary');
+
+                if (testState.timerInterval) {
+                    clearInterval(testState.timerInterval);
+                }
+            }
+        }
+
+        function submitTest() {
+            if (testState.submitted) {
+                console.log("Test already submitted, skipping duplicate save.");
+                return;
+            }
+            testState.submitted = true;
+
+            // Clear timer
+            if (testState.timerInterval) {
+                clearInterval(testState.timerInterval);
+            }
+
+            // Calculate score
+            let correct = 0;
+            const wrongAnswers = [];
+
+            testState.questions.forEach((question, index) => {
+                const userAnswer = testState.answers[index];
+                if (userAnswer !== null && userAnswer === question.correct) {
+                    correct++;
+                } else if (userAnswer !== null) {
+                    wrongAnswers.push({
+                        question: question.question,
+                        userAnswer: question.options[userAnswer],
+                        correctAnswer: question.options[question.correct],
+                        explanation: question.explanation,
+                        tips: question.tips || []
+                    });
+                }
+            });
+
+            testState.score = correct;
+
+            // Calculate time taken
+            const endTime = new Date();
+            const timeTaken = Math.floor((endTime - testState.startTime) / 1000); // in seconds
+            const minutes = Math.floor(timeTaken / 60);
+            const seconds = timeTaken % 60;
+
+            // Store wrong answers for review
+            testState.wrongAnswers = wrongAnswers;
+            testState.totalTime = timeTaken;
+
+            // Hide test container and show results
+            testContainer.style.display = 'none';
+            document.querySelector('.study-timeline-container').style.display = 'none';
+
+            // Show results
+            showResults(correct, testState.questions.length, `${minutes}:${seconds.toString().padStart(2, '0')}`);
+
+            // Generate certificate for the main subject
+            if (testConfig.subjects.length > 0) {
+                const mainSubject = testConfig.subjects[0];
+                generateCertificateAfterTest(correct, testState.questions.length, mainSubject);
+            }
+        }
+
+        function showResults(correct, total, timeTaken) {
+            const score = Math.round((correct / total) * 100);
+
+            // Update results modal
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('scoreText').textContent = correct;
+            document.getElementById('totalText').textContent = total;
+            document.getElementById('timeTakenText').textContent = timeTaken;
+            document.getElementById('accuracyText').textContent = `${score}%`;
+
+            // Determine strongest/weakest subjects (simplified)
+            document.getElementById('strongSubject').textContent = testConfig.subjects[0];
+            document.getElementById('weakSubject').textContent = testConfig.subjects[testConfig.subjects.length - 1];
+
+            // Show results modal
+            testContainer.style.display = 'none';
+            resultsModal.style.display = 'flex';
+
+            // Setup results modal buttons
+            setupResultsModal();
+        }
+
+        function setupResultsModal() {
+            const closeResultsBtn = document.getElementById('closeResultsBtn');
+            const reviewWrongBtn = document.getElementById('reviewWrongBtn');
+            const retakeTestBtn = document.getElementById('retakeTestBtn');
+
+            // Remove existing event listeners
+            const newCloseBtn = closeResultsBtn.cloneNode(true);
+            closeResultsBtn.parentNode.replaceChild(newCloseBtn, closeResultsBtn);
+
+            const newReviewBtn = reviewWrongBtn.cloneNode(true);
+            reviewWrongBtn.parentNode.replaceChild(newReviewBtn, reviewWrongBtn);
+
+            const newRetakeBtn = retakeTestBtn.cloneNode(true);
+            retakeTestBtn.parentNode.replaceChild(newRetakeBtn, retakeTestBtn);
+
+            // Add new event listeners
+            newCloseBtn.addEventListener('click', () => {
+                resultsModal.style.display = 'none';
+                document.querySelector('.dashboard').style.display = 'grid';
+                document.querySelector('.study-timeline-container').style.display = 'block';
+            });
+
+            newReviewBtn.addEventListener('click', () => {
+                if (testState.wrongAnswers.length === 0) {
+                    alert('No wrong answers to review!');
+                    return;
+                }
+                resultsModal.style.display = 'none';
+                reviewWrongAnswers();
+            });
+
+            newRetakeBtn.addEventListener('click', () => {
+                resultsModal.style.display = 'none';
+                document.querySelector('.dashboard').style.display = 'grid';
+                document.querySelector('.study-timeline-container').style.display = 'block';
+                setTimeout(() => openTestConfig(), 100); // Small delay to ensure UI is ready
+            });
+
+            // Click outside to close
+            resultsModal.addEventListener('click', (e) => {
+                if (e.target === resultsModal) {
+                    resultsModal.style.display = 'none';
+                    document.querySelector('.dashboard').style.display = 'grid';
+                    document.querySelector('.study-timeline-container').style.display = 'block';
+                }
+            });
+        }
+
+        function reviewWrongAnswers() {
+            testState.isReviewing = true;
+            testState.currentQuestion = 0;
+
+            // Filter to only wrong answers
+            const wrongQuestions = [];
+            testState.questions.forEach((question, index) => {
+                const userAnswer = testState.answers[index];
+                if (userAnswer !== null && userAnswer !== question.correct) {
+                    wrongQuestions.push({
+                        ...question,
+                        userAnswer: userAnswer
+                    });
+                }
+            });
+
+            if (wrongQuestions.length === 0) {
+                alert('No wrong answers to review!');
+                testState.isReviewing = false;
+                document.querySelector('.dashboard').style.display = 'grid';
+                document.querySelector('.study-timeline-container').style.display = 'block';
+                return;
+            }
+
+            testState.reviewQuestions = wrongQuestions;
+            showAIAssistant(wrongQuestions[0], 0, wrongQuestions.length);
+        }
+
+        function showAIAssistant(question, index, total) {
+            // Update AI Assistant modal
+            document.getElementById('aiQuestionText').textContent = question.question;
+            document.getElementById('userAnswerText').textContent = question.options[question.userAnswer];
+            document.getElementById('correctAnswerText').textContent = question.options[question.correct];
+            document.getElementById('aiExplanationText').textContent = question.explanation;
+
+            // Update tips
+            const tipsList = document.getElementById('aiTipsList');
+            tipsList.innerHTML = '';
+            (question.tips || []).forEach(tip => {
+                const li = document.createElement('li');
+                li.textContent = tip;
+                tipsList.appendChild(li);
+            });
+
+            // Show AI Assistant modal
+            aiAssistantModal.style.display = 'flex';
+
+            // Setup continue button
+            const continueBtn = document.getElementById('continueBtn');
+            continueBtn.textContent = index === total - 1 ? 'Finish Review' : 'Next Question';
+
+            // Remove any existing event listeners
+            const newContinueBtn = continueBtn.cloneNode(true);
+            continueBtn.parentNode.replaceChild(newContinueBtn, continueBtn);
+
+            // Add new event listener to the new button
+            newContinueBtn.addEventListener('click', () => {
+                aiAssistantModal.style.display = 'none';
+
+                if (index < total - 1) {
+                    showAIAssistant(testState.reviewQuestions[index + 1], index + 1, total);
+                } else {
+                    testState.isReviewing = false;
+                    document.querySelector('.dashboard').style.display = 'grid';
+                    document.querySelector('.study-timeline-container').style.display = 'block';
+                    testContainer.style.display = 'none';
+                }
+            });
+
+            // Setup practice button
+            const practiceBtn = document.getElementById('practiceMoreBtn');
+            const newPracticeBtn = practiceBtn.cloneNode(true);
+            practiceBtn.parentNode.replaceChild(newPracticeBtn, practiceBtn);
+
+            newPracticeBtn.addEventListener('click', () => {
+                aiAssistantModal.style.display = 'none';
+                testState.isReviewing = false;
+                openTestConfig();
+            });
+
+            // Setup close button
+            const closeBtn = document.getElementById('closeAIModal');
+            const newCloseBtn = closeBtn.cloneNode(true);
+            closeBtn.parentNode.replaceChild(newCloseBtn, closeBtn);
+
+            newCloseBtn.addEventListener('click', () => {
+                aiAssistantModal.style.display = 'none';
+                testState.isReviewing = false;
+                document.querySelector('.dashboard').style.display = 'grid';
+                document.querySelector('.study-timeline-container').style.display = 'block';
+            });
+
+            // Click outside to close
+            aiAssistantModal.addEventListener('click', (e) => {
+                if (e.target === aiAssistantModal) {
+                    aiAssistantModal.style.display = 'none';
+                    testState.isReviewing = false;
+                    document.querySelector('.dashboard').style.display = 'grid';
+                    document.querySelector('.study-timeline-container').style.display = 'block';
+                }
+            });
+        }
+
+        function endTest() {
+            if (testState.timerInterval) {
+                clearInterval(testState.timerInterval);
+            }
+            testContainer.style.display = 'none';
+            document.querySelector('.dashboard').style.display = 'grid';
+            document.querySelector('.study-timeline-container').style.display = 'block';
+        }
+
+        function setupDashboard() {
+            // Mobile Menu Toggle
+            document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+                const nav = document.getElementById('mainNav').querySelector('ul');
+                nav.classList.toggle('active');
+            });
+
+            // Tab Switching
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+
+                    // Show corresponding content
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+
+            // Navigation links to switch tabs
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const tab = link.getAttribute('data-tab');
+
+                    if (tab) {
+                        // Only prevent default for tab switching
+                        e.preventDefault();
+
+                        tabs.forEach(t => t.classList.remove('active'));
+                        tabContents.forEach(c => c.classList.remove('active'));
+
+                        document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active');
+                        document.getElementById(`${tab}-tab`).classList.add('active');
+                    }
+                    // If no data-tab attribute, allow normal navigation
+                });
+            });
+
+            // Existing quiz functionality
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            const submitBtn = document.getElementById('submitAnswerBtn');
+            const quizFeedback = document.getElementById('quizFeedback');
+
+            let selectedOption = null;
+
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function () {
+                    // Remove selection from all options
+                    quizOptions.forEach(opt => opt.classList.remove('selected'));
+
+                    // Select clicked option
+                    this.classList.add('selected');
+                    selectedOption = this;
+                });
+            });
+
+            if (submitBtn) {
+                submitBtn.addEventListener('click', function () {
+                    if (!selectedOption) {
+                        alert('Please select an answer first!');
+                        return;
+                    }
+
+                    const isCorrect = selectedOption.getAttribute('data-correct') === 'true';
+
+                    // Show feedback
+                    quizFeedback.style.display = 'block';
+                    quizFeedback.className = `quiz-feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+
+                    if (isCorrect) {
+                        quizFeedback.innerHTML = `
+                        <h4><i class="fas fa-check-circle"></i> Correct!</h4>
+                        <p>Binary search has O(log n) time complexity because it halves the search space each iteration.</p>
+                    `;
+                    } else {
+                        quizFeedback.innerHTML = `
+                        <h4><i class="fas fa-times-circle"></i> Not quite right</h4>
+                        <p>The correct answer is O(log n). Binary search eliminates half of the remaining elements with each comparison.</p>
+                    `;
+                    }
+                });
+            }
+
+            // Focus Timer
+            let timerInterval;
+            let timerSeconds = 25 * 60; // 25 minutes
+            let isTimerRunning = false;
+
+            const timerDisplay = document.getElementById('timerDisplay');
+            const startTimerBtn = document.getElementById('startTimerBtn');
+            const resetTimerBtn = document.getElementById('resetTimerBtn');
+
+            function updateTimerDisplay() {
+                const minutes = Math.floor(timerSeconds / 60);
+                const seconds = timerSeconds % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+
+
+
+        // Focus Timer (Centered) - Updated for 30 minute default
+        let timerIntervalCenter;
+        let timerSecondsCenter = 30 * 60; // 30 minutes in seconds
+        let isTimerRunningCenter = false;
+
+        const timerDisplayCenter = document.getElementById('timerDisplayCenter');
+        const startTimerBtnCenter = document.getElementById('startTimerBtnCenter');
+        const pauseTimerBtnCenter = document.getElementById('pauseTimerBtnCenter');
+        const resetTimerBtnCenter = document.getElementById('resetTimerBtnCenter');
+        const decreaseTimeBtn = document.getElementById('decreaseTime');
+        const increaseTimeBtn = document.getElementById('increaseTime');
+        const timerModeBtns = document.querySelectorAll('.timer-mode-btn');
+
+        function updateTimerDisplayCenter() {
+            const minutes = Math.floor(timerSecondsCenter / 60);
+            const seconds = timerSecondsCenter % 60;
+            timerDisplayCenter.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+            // Change color when time is running low
+            if (timerSecondsCenter < 60) {
+                timerDisplayCenter.style.color = '#ef4444'; // Red
+            } else if (timerSecondsCenter < 300) {
+                timerDisplayCenter.style.color = '#f59e0b'; // Orange
+            } else {
+                timerDisplayCenter.style.color = '#4361ee'; // Blue
+            }
+        }
+
+        // Initialize display
+        updateTimerDisplayCenter();
+
+        // Time adjustment buttons
+        decreaseTimeBtn.addEventListener('click', function () {
+            if (!isTimerRunningCenter && timerSecondsCenter > 60) { // Minimum 1 minute
+                timerSecondsCenter -= 60; // Decrease by 1 minute
+                updateTimerDisplayCenter();
+            }
+        });
+
+        increaseTimeBtn.addEventListener('click', function () {
+            if (!isTimerRunningCenter && timerSecondsCenter < 60 * 60) { // Maximum 60 minutes
+                timerSecondsCenter += 60; // Increase by 1 minute
+                updateTimerDisplayCenter();
+            }
+        });
+
+        // Timer mode buttons
+        timerModeBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                if (!isTimerRunningCenter) {
+                    // Remove active class from all buttons
+                    timerModeBtns.forEach(b => b.classList.remove('active'));
+
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    // Set timer to selected mode
+                    const minutes = parseInt(this.dataset.minutes);
+                    timerSecondsCenter = minutes * 60;
+                    updateTimerDisplayCenter();
+                }
+            });
+        });
+
+        // Start timer
+        startTimerBtnCenter.addEventListener('click', function () {
+            if (!isTimerRunningCenter) {
+                isTimerRunningCenter = true;
+                startTimerBtnCenter.style.display = 'none';
+                pauseTimerBtnCenter.style.display = 'inline-block';
+
+                timerIntervalCenter = setInterval(() => {
+                    timerSecondsCenter--;
+                    updateTimerDisplayCenter();
+
+                    if (timerSecondsCenter <= 0) {
+                        clearInterval(timerIntervalCenter);
+                        isTimerRunningCenter = false;
+                        startTimerBtnCenter.style.display = 'inline-block';
+                        pauseTimerBtnCenter.style.display = 'none';
+
+                        // Play notification sound (if available) or show alert
+                        alert("Time's up! Take a break.");
+
+                        // Auto-switch to short break if in focus mode
+                        const activeMode = document.querySelector('.timer-mode-btn.active');
+                        if (activeMode && activeMode.dataset.minutes === "30") {
+                            document.querySelector('.timer-mode-btn[data-minutes="5"]').click();
+                        }
+                    }
+                }, 1000);
+            }
+        });
+
+        // Pause timer
+        pauseTimerBtnCenter.addEventListener('click', function () {
+            if (isTimerRunningCenter) {
+                clearInterval(timerIntervalCenter);
+                isTimerRunningCenter = false;
+                startTimerBtnCenter.style.display = 'inline-block';
+                pauseTimerBtnCenter.style.display = 'none';
+            }
+        });
+
+        // Reset timer
+        resetTimerBtnCenter.addEventListener('click', function () {
+            clearInterval(timerIntervalCenter);
+            isTimerRunningCenter = false;
+            startTimerBtnCenter.style.display = 'inline-block';
+            pauseTimerBtnCenter.style.display = 'none';
+
+            // Reset to active mode's time
+            const activeMode = document.querySelector('.timer-mode-btn.active');
+            if (activeMode) {
+                const minutes = parseInt(activeMode.dataset.minutes);
+                timerSecondsCenter = minutes * 60;
+            } else {
+                timerSecondsCenter = 30 * 60; // Default to 30 minutes
+            }
+
+            updateTimerDisplayCenter();
+        });
+
+        function addCertificate(subject, score, type = 'participation') {
+            // Get existing certificates or initialize empty array
+            const certificates = JSON.parse(localStorage.getItem('learnsmart-certificates')) || [];
+
+            // Get current user name
+            let studentName = "Student";
+            try {
+                const user = JSON.parse(localStorage.getItem('learnsmart-user'));
+                if (user && user.name) {
+                    studentName = user.name;
+                }
+            } catch (e) {
+                console.error("Error getting user name for certificate", e);
+            }
+
+            // Generate certificate ID
+
+            const certificateId = `LS-${subject.substring(0, 2).toUpperCase()}-${new Date().getFullYear()}-${Math.floor(Math.random() * 1000).toString().padStart(3, '0')}`;
+
+            // Determine grade
+            const grade = score >= 90 ? 'A+' :
+                score >= 80 ? 'A' :
+                    score >= 70 ? 'B+' :
+                        score >= 60 ? 'B' :
+                            score >= 50 ? 'C+' :
+                                score >= 40 ? 'C' : 'D';
+
+            const newCertificate = {
+                id: certificates.length + 1,
+                title: `${subject} ${type === 'excellence' ? 'Excellence' : 'Assessment'}`,
+                subject: subject,
+                type: type,
+                score: score,
+                date: new Date().toISOString().split('T')[0],
+                grade: grade,
+                certificateId: certificateId,
+                studentName: studentName,
+                user: studentName
+            };
+
+            // Save to localStorage
+            certificates.push(newCertificate);
+            localStorage.setItem('learnsmart-certificates', JSON.stringify(certificates));
+
+            // Save to API (Async, fire & forget)
+            // Ensure saveCertificate is defined (it comes from frontend-api.js)
+            if (typeof saveCertificate === 'function') {
+                saveCertificate(newCertificate)
+                    .then(saved => console.log("Certificate saved to backend:", saved))
+                    .catch(err => console.error("Failed to save certificate to backend:", err));
+            }
+
+            return newCertificate;
+        }
+
+
+
+        function generateCertificateAfterTest(score, total, subject) {
+            // Calculate percentage
+            const percentage = Math.round((score / total) * 100);
+
+            // Generate certificate
+            const certificate = addCertificate(subject, percentage);
+
+            // Update sidebar count
+            updateCertificateCount();
+
+            // Show celebration for excellence
+            if (excellenceAward) {
+                showExcellenceCelebration(certificate, percentage === 100);
+            } else {
+                showCertificateCelebration(certificate);
+            }
+
+            // Show celebration
+            showCertificateCelebration(certificate);
+
+            return certificate;
+        }
+
+        function showCertificateCelebration(certificate) {
+            // Create celebration modal
+            const celebrationModal = document.createElement('div');
+            celebrationModal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.9);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 4000;
+        animation: fadeIn 0.5s;
+    `;
+
+            celebrationModal.innerHTML = `
+        <div style="background: white; border-radius: 20px; padding: 40px; text-align: center; max-width: 500px; animation: scaleIn 0.5s;">
+            <div style="font-size: 5rem; color: #FFD700; margin-bottom: 20px;">
+                🎉
+            </div>
+            <h2 style="color: var(--secondary); margin-bottom: 15px;">Congratulations!</h2>
+            <h3 style="color: var(--primary); margin-bottom: 20px;">You've earned a certificate!</h3>
+            <p style="color: var(--gray); margin-bottom: 25px;">
+                ${certificate.subject} - ${certificate.score}% (${certificate.grade})
+            </p>
+            <div style="background: rgba(67, 97, 238, 0.1); padding: 15px; border-radius: 10px; margin: 20px 0; border-left: 4px solid var(--primary);">
+                <p style="margin: 0; font-weight: 600;">Certificate ID: ${certificate.certificateId}</p>
+            </div>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <button id="viewCertBtn" style="padding: 12px 30px; background: var(--primary); color: white; border: none; border-radius: 10px; font-weight: 600; cursor: pointer;">
+                    View Certificate
+                </button>
+            </div>
+        </div>
+    `;
+
+            document.body.appendChild(celebrationModal);
+
+            // Add animations
+            const style = document.createElement('style');
+            style.textContent = `
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    `;
+            document.head.appendChild(style);
+
+            // Add event listeners
+            document.getElementById('viewCertBtn').addEventListener('click', () => {
+                document.body.removeChild(celebrationModal);
+                window.location.href = 'certificates.html';
+            });
+
+            document.getElementById('continueBtn').addEventListener('click', () => {
+                document.body.removeChild(celebrationModal);
+            });
+
+            // Auto-close after 10 seconds
+            setTimeout(() => {
+                if (document.body.contains(celebrationModal)) {
+                    document.body.removeChild(celebrationModal);
+                }
+            }, 3000);
+        }
+
+
+
+        // Update certificate count in sidebar
+        function updateCertificateCount() {
+            const certificates = JSON.parse(localStorage.getItem('learnsmart-certificates')) || [];
+            const countElement = document.getElementById('certificateCount');
+            if (countElement) {
+                countElement.textContent = certificates.length;
+            }
+        }
+
+        // Call this on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            updateCertificateCount();
+            // ... existing initialization code
+        });
+
+
+        // Excellence Tracking System
+        let excellenceAwards = JSON.parse(localStorage.getItem('learnsmart-excellence-awards')) || {
+            count: 0,
+            perfectScores: 0,
+            certificates: []
+        };
+
+        function updateExcellenceAwards(subject, score, grade) {
+            if (grade === 'A+' || grade === 'A' || score >= 90) {
+                excellenceAwards.count++;
+
+                if (score === 100) {
+                    excellenceAwards.perfectScores++;
+                }
+
+                const award = {
+                    id: Date.now(),
+                    subject: subject,
+                    score: score,
+                    grade: grade,
+                    date: new Date().toISOString(),
+                    type: score === 100 ? 'Perfect Score' : 'Excellence'
+                };
+
+                excellenceAwards.certificates.unshift(award);
+                localStorage.setItem('learnsmart-excellence-awards', JSON.stringify(excellenceAwards));
+
+                // Update excellence count in UI if element exists
+                const excellenceCountElement = document.getElementById('excellenceCount');
+                if (excellenceCountElement) {
+                    excellenceCountElement.textContent = excellenceAwards.count;
+                }
+
+                return award;
+            }
+            return null;
+        }
+
+        // Update the getGradeFromScore function
+        function getGradeFromScore(score) {
+            if (score === 100) return 'A++';
+            if (score >= 95) return 'A+';
+            if (score >= 90) return 'A';
+            if (score >= 85) return 'A-';
+            if (score >= 80) return 'B+';
+            if (score >= 75) return 'B';
+            if (score >= 70) return 'B-';
+            if (score >= 65) return 'C+';
+            if (score >= 60) return 'C';
+            if (score >= 55) return 'C-';
+            if (score >= 50) return 'D+';
+            if (score >= 40) return 'D';
+            return 'F';
+        }
+
+        // Modify the certificate generation function
+        function generateCertificateAfterTest(score, total, subject) {
+            const percentage = Math.round((score / total) * 100);
+            const grade = getGradeFromScore(percentage);
+
+            // Update excellence awards
+            const excellenceAward = updateExcellenceAwards(subject, percentage, grade);
+
+            // Determine certificate type based on grade
+            let certificateType = 'participation';
+            if (grade === 'A++' || grade === 'A+' || grade === 'A') {
+                certificateType = 'excellence';
+            } else if (percentage >= 75) {
+                certificateType = 'completion';
+            } else if (percentage >= 60) {
+                certificateType = 'skill';
+            }
+
+            const certificate = addCertificate(subject, percentage, certificateType);
+
+            // Update sidebar count
+            updateCertificateCount();
+
+            // Show celebration for excellence
+            if (excellenceAward) {
+                showExcellenceCelebration(certificate, percentage === 100);
+            } else {
+                showCertificateCelebration(certificate);
+            }
+
+            return certificate;
+        }
+
+        // Update getGradeFromScore function
+        function getGradeFromScore(score) {
+            if (score === 100) return 'A++';
+            if (score >= 95) return 'A+';
+            if (score >= 90) return 'A';
+            if (score >= 85) return 'A-';
+            if (score >= 80) return 'B+';
+            if (score >= 75) return 'B';
+            if (score >= 70) return 'B-';
+            if (score >= 65) return 'C+';
+            if (score >= 60) return 'C';
+            if (score >= 55) return 'C-';
+            if (score >= 50) return 'D+';
+            if (score >= 40) return 'D';
+            return 'F';
+        }
+
+        function showExcellenceCelebration(certificate, isPerfectScore) {
+            const celebrationModal = document.createElement('div');
+            celebrationModal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.95);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 4000;
+        animation: fadeIn 0.5s;
+    `;
+
+            const stars = isPerfectScore ? '⭐⭐⭐⭐⭐' : '⭐⭐⭐';
+            const title = isPerfectScore ? 'PERFECT SCORE!' : 'EXCELLENCE AWARD!';
+
+            celebrationModal.innerHTML = `
+        <div style="background: linear-gradient(135deg, #FFD700, #FFA500); border-radius: 20px; padding: 40px; text-align: center; max-width: 500px; animation: scaleIn 0.5s; border: 5px solid white; box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);">
+            <div style="font-size: 5rem; color: white; margin-bottom: 20px;">
+                ${stars}
+            </div>
+            <h2 style="color: white; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">${title}</h2>
+            <h3 style="color: white; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">You've earned an Excellence Certificate!</h3>
+            <div style="background: rgba(255,255,255,0.9); padding: 20px; border-radius: 15px; margin: 20px 0; border: 3px solid var(--primary);">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">${certificate.subject}</h4>
+                <p style="font-size: 2rem; color: var(--secondary); font-weight: bold; margin: 10px 0;">
+                    ${certificate.score}% - ${certificate.grade}
+                </p>
+                <p style="color: var(--gray); margin: 5px 0;">Certificate ID: ${certificate.certificateId}</p>
+            </div>
+            <p style="color: white; margin-bottom: 25px; font-size: 1.1rem;">
+                Your Excellence Award count: <strong>${excellenceAwards.count}</strong>
+            </p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <button id="viewCertBtn" style="padding: 12px 30px; background: var(--primary); color: white; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                    View Certificate
+                </button>
+            </div>
+        </div>
+    `;
+
+            document.body.appendChild(celebrationModal);
+
+            // Add animations
+            const style = document.createElement('style');
+            style.textContent = `
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8); }
+        }
+    `;
+            document.head.appendChild(style);
+
+            // Add event listeners
+            document.getElementById('viewCertBtn').addEventListener('click', () => {
+                document.body.removeChild(celebrationModal);
+                window.location.href = 'certificates.html';
+            });
+
+            document.getElementById('continueBtn').addEventListener('click', () => {
+                document.body.removeChild(celebrationModal);
+            });
+
+            // Auto-close after 10 seconds
+            setTimeout(() => {
+                if (document.body.contains(celebrationModal)) {
+                    document.body.removeChild(celebrationModal);
+                }
+            }, 3000);
+        }
+
+
+        function saveTestResult(correct, total, subjects, timeTaken) {
+            const testResult = {
+                id: Date.now(),
+                date: new Date().toISOString(),
+                subjects: subjects,
+                score: Math.round((correct / total) * 100),
+                timeTaken: timeTaken,
+                totalQuestions: total,
+                type: 'skill-assessment'
+            };
+
+            const existingResults = JSON.parse(localStorage.getItem('learnsmart-test-history')) || [];
+            existingResults.push(testResult);
+            localStorage.setItem('learnsmart-test-history', JSON.stringify(existingResults));
+        }
+
+    </script>
+</body>
+
+</html>
